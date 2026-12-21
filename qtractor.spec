@@ -1,6 +1,6 @@
 Summary:		An Audio/MIDI multi-track sequencer
 Name:	qtractor
-Version:		1.7.0
+Version:		1.7.1
 Release:		1
 License:		GPL-2.0-or-later
 Group:	Sound
@@ -21,9 +21,11 @@ BuildRequires:		cmake(Qt6Widgets)
 BuildRequires:		cmake(Qt6Xml)
 BuildRequires:		ladspa-devel
 BuildRequires:		pkgconfig(alsa)
-BuildRequires:		pkgconfig(aubio)
+# Deprecated
+#BuildRequires:		pkgconfig(aubio)
 BuildRequires:		pkgconfig(clap)
 BuildRequires:		pkgconfig(dssi)
+BuildRequires:		pkgconfig(gl)
 BuildRequires:		pkgconfig(gtk+-2.0)
 BuildRequires:		pkgconfig(gtkmm-2.4)
 BuildRequires:		pkgconfig(jack)
@@ -90,6 +92,7 @@ sed -i 's/51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA/31 Milk Str
 %endif
 	-DCONFIG_VST3=yes \
 	-DCONFIG_CLAP=yes \
+	-DCONFIG_LIBSUIL=yes \
 	-DCONFIG_WAYLAND=no
 
 %make_build
